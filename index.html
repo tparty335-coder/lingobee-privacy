@@ -19,7 +19,7 @@
       padding: 36px 24px;
       text-align: center;
     }
-    header img { width: 120px; height: 120px; border-radius: 24px; margin-bottom: 16px; object-fit: cover; box-shadow: 0 6px 24px rgba(0,0,0,0.35); display: block; margin-left: auto; margin-right: auto; }
+    header img { width: 110px; height: 110px; border-radius: 24px; margin-bottom: 12px; object-fit: cover; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
     header h1 { font-size: 2rem; margin-bottom: 8px; }
     header p  { font-size: 1rem; opacity: .85; }
     .container {
@@ -61,6 +61,9 @@
       border-radius: 8px;
       margin: 16px 0;
     }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #e0d4f7; padding: 10px 12px; text-align: right; font-size: .95rem; }
+    th { background: #f3e8ff; color: #7b2ff7; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -74,7 +77,7 @@
 <div class="container">
 
   <p style="margin-top:24px;color:#555;">
-    <strong>آخر تحديث / Last Updated:</strong> أبريل 2025 — April 2025
+    <strong>آخر تحديث / Last Updated:</strong> يونيو 2026 — June 2026
   </p>
 
   <div class="highlight">
@@ -84,14 +87,25 @@
 
   <!-- 1 -->
   <h2>1. البيانات التي نجمعها</h2>
-  <p>لا يجمع التطبيق أي بيانات شخصية تُعرِّف بهوية الطفل. جميع البيانات تُخزَّن <strong>محلياً على الجهاز فقط</strong> وتشمل:</p>
+  <p>يجمع التطبيق الحدّ الأدنى من البيانات اللازمة لتشغيل الميزات التعليمية. تنقسم البيانات كالتالي:</p>
+
+  <h3 style="color:#7b2ff7; margin: 16px 0 8px;">أ) بيانات مُخزَّنة محلياً على الجهاز فقط</h3>
   <ul>
-    <li>اسم الطفل الذي يدخله ولي الأمر (يُخزَّن محلياً فقط)</li>
-    <li>نقاط التقدم والمستوى (XP)</li>
-    <li>الكلمات التي تمّ تعلُّمها</li>
     <li>إعدادات التطبيق (اللغة، صوت الخلفية)</li>
+    <li>تفضيلات المستخدم ونقاط التقدم المؤقتة</li>
   </ul>
-  <p>لا يتم رفع هذه البيانات إلى أي خادم خارجي.</p>
+
+  <h3 style="color:#7b2ff7; margin: 16px 0 8px;">ب) بيانات مُخزَّنة على خوادم Firebase (Google Cloud)</h3>
+  <p>لتوفير تجربة تعليمية مستمرة عبر الأجهزة، يستخدم التطبيق خدمات <strong>Google Firebase</strong>. البيانات المُرسلة تشمل:</p>
+  <table>
+    <tr><th>البيان</th><th>الغرض</th><th>الخدمة</th></tr>
+    <tr><td>معرّف مستخدم مجهول (UID)</td><td>تسجيل الدخول وربط الملف الشخصي</td><td>Firebase Authentication</td></tr>
+    <tr><td>اسم الطفل، المستوى، نقاط XP، الكلمات المدروسة</td><td>حفظ التقدم التعليمي ومزامنته</td><td>Cloud Firestore</td></tr>
+    <tr><td>إيصالات الشراء (رقم المعاملة فقط)</td><td>التحقق من الاشتراك المدفوع</td><td>Cloud Firestore</td></tr>
+    <tr><td>أحداث استخدام مجهولة الهوية (فتح لعبة، إكمال درس)</td><td>تحسين التطبيق وفهم أنماط الاستخدام</td><td>Firebase Analytics</td></tr>
+    <tr><td>تقارير الأعطال التقنية</td><td>اكتشاف وإصلاح الأخطاء البرمجية</td><td>Firebase Crashlytics</td></tr>
+  </table>
+  <p><strong>ملاحظة مهمة:</strong> لا يتم جمع أي بيانات تُعرِّف بهوية الطفل الحقيقية (لا بريد إلكتروني للطفل، لا رقم هاتف، لا موقع جغرافي، لا صور). معرّف المستخدم (UID) هو رمز عشوائي لا يمكن ربطه بشخص حقيقي.</p>
 
   <!-- 2 -->
   <h2>2. استخدام الذكاء الاصطناعي (Gemini API)</h2>
@@ -100,10 +114,13 @@
   </p>
   <ul>
     <li>تقارير تقدّم الطفل للوالدَين</li>
-    <li>المحادثة مع المساعد "نوفا"</li>
+    <li>المحادثة مع المساعد "بيني" (Benny)</li>
+    <li>أسئلة الاختبارات التعليمية</li>
+    <li>قصص تعليمية مخصصة</li>
   </ul>
   <p>
     يتم إرسال نص المحادثة فقط إلى Gemini API بدون أي معرِّفات شخصية.
+    لا يتم إرسال اسم الطفل الحقيقي ولا أي بيانات تعريفية.
     يخضع هذا الاستخدام لـ
     <a href="https://policies.google.com/privacy" target="_blank">سياسة خصوصية Google</a>.
   </p>
@@ -111,9 +128,10 @@
   <!-- 3 -->
   <h2>3. صلاحيات الجهاز</h2>
   <ul>
-    <li>🎤 <strong>الميكروفون:</strong> لتمييز نطق الطفل في تمارين النطق — لا يُسجَّل ولا يُرسَل.</li>
-    <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات التطبيق والنطق الآلي.</li>
-    <li>🌐 <strong>الإنترنت:</strong> للتواصل مع Gemini API فقط.</li>
+    <li>🎤 <strong>الميكروفون:</strong> لتمييز نطق الطفل في تمارين النطق — يتم المعالجة محلياً على الجهاز. لا يُسجَّل ولا يُرسَل أي صوت إلى خوادمنا.</li>
+    <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات التطبيق والنطق الآلي (Text-to-Speech).</li>
+    <li>🌐 <strong>الإنترنت:</strong> للتواصل مع خدمات Firebase و Gemini API.</li>
+    <li>🔔 <strong>الإشعارات:</strong> لإرسال تذكير يومي واحد للتعلم (يمكن تعطيله من إعدادات الجهاز).</li>
   </ul>
 
   <!-- 4 -->
@@ -122,33 +140,55 @@
     <span class="badge">✅ COPPA Compliant</span>
     <span class="badge">✅ GDPR-K Ready</span>
     <span class="badge">✅ لا إعلانات</span>
-    <span class="badge">✅ لا تتبع</span>
+    <span class="badge">✅ لا تتبع سلوكي</span>
   </div>
   <ul>
     <li>لا نجمع بيانات من الأطفال دون موافقة ولي الأمر.</li>
     <li>لا يحتوي التطبيق على إعلانات من أي نوع.</li>
-    <li>لا يتم مشاركة أي بيانات مع أطراف ثالثة.</li>
-    <li>لا يوجد تتبع سلوكي أو تحليلات من طرف ثالث (Google Analytics, Facebook SDK, إلخ).</li>
+    <li>لا يتم مشاركة بيانات شخصية مع أطراف ثالثة.</li>
+    <li>لا يوجد تتبع سلوكي (لا Facebook SDK، لا AdMob، لا أدوات تتبع خارجية).</li>
+    <li>Firebase Analytics يجمع أحداث مجهولة الهوية فقط لغرض تحسين التطبيق — لا يتم ربطها بهوية الطفل.</li>
+    <li>Firebase Crashlytics يجمع تقارير أعطال تقنية فقط — لا تحتوي على أي بيانات شخصية.</li>
   </ul>
 
   <!-- 5 -->
-  <h2>5. الاحتفاظ بالبيانات وحذفها</h2>
-  <p>
-    جميع البيانات مُخزَّنة على الجهاز فقط. يمكن حذفها في أي وقت عبر:
-    <strong>إعدادات الجهاز ← التطبيقات ← LingoBanana ← مسح البيانات</strong>
-  </p>
+  <h2>5. مشاركة البيانات مع أطراف ثالثة</h2>
+  <p>لا نبيع ولا نشارك بيانات المستخدمين مع أي طرف ثالث. الخدمات الخارجية المستخدمة هي حصرياً:</p>
+  <ul>
+    <li><strong>Google Firebase</strong> (Authentication, Firestore, Analytics, Crashlytics, Remote Config) — تخضع لـ <a href="https://firebase.google.com/support/privacy" target="_blank">سياسة خصوصية Firebase</a></li>
+    <li><strong>Google Gemini API</strong> — لتوليد المحتوى التعليمي فقط</li>
+    <li><strong>Google Play Billing</strong> — لمعالجة الاشتراكات المدفوعة</li>
+  </ul>
 
   <!-- 6 -->
-  <h2>6. التغييرات على هذه السياسة</h2>
+  <h2>6. الاحتفاظ بالبيانات وحذفها</h2>
+  <p>
+    <strong>البيانات المحلية:</strong> يمكن حذفها في أي وقت عبر:
+    <strong>إعدادات الجهاز ← التطبيقات ← LingoBanana ← مسح البيانات</strong>
+  </p>
+  <p>
+    <strong>البيانات السحابية (Firebase):</strong> يمكن لولي الأمر طلب حذف جميع بيانات طفله من خوادمنا عبر التواصل معنا على البريد الإلكتروني أدناه. سنقوم بالحذف خلال 30 يوماً كحد أقصى.
+  </p>
+
+  <!-- 7 -->
+  <h2>7. أمان البيانات</h2>
+  <ul>
+    <li>جميع الاتصالات مع Firebase و Gemini API تتم عبر بروتوكول HTTPS مُشفّر.</li>
+    <li>مفاتيح API تُدار عبر Firebase Remote Config ولا تُخزَّن في كود التطبيق.</li>
+    <li>قواعد أمان Firestore تمنع أي مستخدم من الوصول إلى بيانات مستخدم آخر.</li>
+  </ul>
+
+  <!-- 8 -->
+  <h2>8. التغييرات على هذه السياسة</h2>
   <p>
     في حال تحديث هذه السياسة، سيتم إعلام المستخدمين عبر تحديث التطبيق.
     تاريخ آخر تعديل مذكور أعلى الصفحة.
   </p>
 
-  <!-- 7 -->
-  <h2>7. التواصل معنا</h2>
+  <!-- 9 -->
+  <h2>9. التواصل معنا</h2>
   <p>
-    لأي استفسار متعلق بالخصوصية، تواصل معنا عبر:<br />
+    لأي استفسار متعلق بالخصوصية أو طلب حذف بيانات، تواصل معنا عبر:<br />
     📧 <strong>lingobee.app@gmail.com</strong>
   </p>
 
@@ -161,18 +201,20 @@
     We are committed to protecting children's privacy:
   </p>
   <ul>
-    <li>All user data (child name, progress, XP) is stored <strong>locally on device only</strong>.</li>
-    <li>We use Google Gemini API for AI chat and reports — only text is sent, no personal identifiers.</li>
-    <li>Microphone access is used locally for pronunciation exercises only — no recordings are sent or stored.</li>
-    <li>No third-party ads, analytics SDKs, or tracking of any kind.</li>
-    <li>Compliant with COPPA and GDPR-K.</li>
+    <li>We use <strong>Google Firebase</strong> services (Authentication, Firestore, Analytics, Crashlytics) to provide a seamless learning experience. Data collected includes anonymous user IDs, learning progress, and anonymized usage events.</li>
+    <li>We use <strong>Google Gemini API</strong> for AI-powered content generation — only text prompts are sent, with no personal identifiers.</li>
+    <li>Microphone access is used <strong>locally on-device only</strong> for pronunciation exercises — no audio recordings are sent or stored on our servers.</li>
+    <li><strong>No third-party ads, behavioral tracking, or data selling of any kind.</strong></li>
+    <li>Firebase Analytics collects <strong>anonymized events only</strong> (e.g., "game started", "lesson completed") — never linked to a child's real identity.</li>
+    <li>Parents can request full deletion of their child's cloud data by emailing us.</li>
+    <li>Compliant with <strong>COPPA</strong> and <strong>GDPR-K</strong>.</li>
     <li>Contact: <strong>lingobee.app@gmail.com</strong></li>
   </ul>
 
 </div>
 
 <footer>
-  &copy; 2025 LingoBanana. جميع الحقوق محفوظة — All rights reserved.
+  &copy; 2026 LingoBanana. جميع الحقوق محفوظة — All rights reserved.
 </footer>
 
 </body>
